@@ -6,7 +6,7 @@ namespace EJournalAutomate.Models.API.Responses
     class MessageListResult
     {
         [JsonPropertyName("total")]
-        public required string Total { get; set; }
+        public required int Total { get; set; }
 
         [JsonPropertyName("count")]
         public required int Count { get; set; }
