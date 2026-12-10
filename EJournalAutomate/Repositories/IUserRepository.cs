@@ -9,6 +9,6 @@ namespace EJournalAutomate.Repositories
 
         ObservableCollection<StudentGroup> Groups { get; }
 
-        Task LoadUsersAsync();
+        Task LoadUsersAsync(bool force = false);
     }
 }
