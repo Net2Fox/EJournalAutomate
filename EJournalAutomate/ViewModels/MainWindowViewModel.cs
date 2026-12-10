@@ -11,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using System.Windows;
 using System.Windows.Controls;
 using EJournalAutomate.Models.Domain;
+using EJournalAutomate.Repositories;
 using EJournalAutomate.Services.Dialog;
 using EJournalAutomate.Services.Window;
 using Microsoft.Extensions.Options;
@@ -23,6 +24,7 @@ namespace EJournalAutomate.ViewModels
         private readonly IOptions<SettingsModel> _settingsOptions;
         private readonly IWindowService _windowService;
         private readonly IDialogService _dialogService;
+        private readonly IUserRepository _userRepository;
         private readonly ILogger<MainWindowViewModel> _logger;
 
         [ObservableProperty]
@@ -45,6 +47,7 @@ namespace EJournalAutomate.ViewModels
             IOptions<SettingsModel> settingsOptions,
             IWindowService windowService,
             IDialogService dialogService,
+            IUserRepository userRepository,
             IMessenger messenger, 
             ILogger<MainWindowViewModel> logger)
             : base (messenger)
@@ -53,6 +56,7 @@ namespace EJournalAutomate.ViewModels
             _settingsOptions = settingsOptions;
             _windowService = windowService;
             _dialogService = dialogService;
+            _userRepository = userRepository;
             _logger = logger;
 
             IsActive = true;
@@ -131,6 +135,15 @@ namespace EJournalAutomate.ViewModels
         private void ShowWindowAbout()
         {
             _windowService.ShowAboutWindow();
+        }
+
+        [RelayCommand]
+        private async Task ShowUpdateCacheWindow()
+        {
+            if (_dialogService.ShowConfirmation("Вы точно хотите обновить кэш?"))
+            {
+                await _userRepository.LoadUsersAsync(true);
+            }
         }
 
         [RelayCommand]
