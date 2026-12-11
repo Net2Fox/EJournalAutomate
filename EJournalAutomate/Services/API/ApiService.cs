@@ -137,8 +137,9 @@ namespace EJournalAutomate.Services.API
             {
                 _logger.LogInformation("Вход выполнен успешно");
 
-                _authToken = apiResponse.Response.Result.Token;
-                await _tokenStorage.SaveAsync(_authToken);
+                string jsonAuth = JsonSerializer.Serialize(apiResponse.Response.Result);
+                
+                await _tokenStorage.SaveAsync(jsonAuth);
             }
             else
             {
