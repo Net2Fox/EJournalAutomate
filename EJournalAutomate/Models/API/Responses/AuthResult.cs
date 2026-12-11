@@ -8,6 +8,6 @@ namespace EJournalAutomate.Models.API.Responses
         public required string Token { get; set; }
 
         [JsonPropertyName("expires")]
-        public required string Expires { get; set; }
+        public required DateTimeOffset Expires { get; set; }
     }
 }
