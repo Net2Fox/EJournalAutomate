@@ -53,8 +53,21 @@ namespace EJournalAutomate.Services.API
 
         public async Task<bool> LoadTokenFromAsync()
         {
-            _authToken = await _tokenStorage.LoadAsync();
-            return !string.IsNullOrEmpty(_authToken);
+            string jsonAuth =  await _tokenStorage.LoadAsync();
+            try
+            {
+                AuthResult? auth = JsonSerializer.Deserialize<AuthResult>(jsonAuth, _jsonOptions);
+                if (auth == null || string.IsNullOrEmpty(auth.Token) || auth.Expires < DateTimeOffset.UtcNow)
+                {
+                    return false;
+                }
+                _authToken = auth.Token;
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
         
         public async Task<bool> LoadDevKeyFromAsync()
