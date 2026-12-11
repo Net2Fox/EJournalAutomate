@@ -2,7 +2,7 @@
 {
     public interface ISecureStorage
     {
-        Task SaveAsync(string value);
+        Task SaveAsync(string jsonValue);
         Task<string> LoadAsync();
         bool Exists();
     }

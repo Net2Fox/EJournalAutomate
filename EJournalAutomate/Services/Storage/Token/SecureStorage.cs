@@ -18,12 +18,12 @@ namespace EJournalAutomate.Services.Storage.Token
             _logger.LogInformation("SecureStorage инициализирован");
         }
 
-        public async Task SaveAsync(string value)
+        public async Task SaveAsync(string jsonValue)
         {
             _logger.LogInformation("Попытка сохранить зашифрованные данные");
             try
             {
-                byte[] valueBytes = Encoding.UTF8.GetBytes(value);
+                byte[] valueBytes = Encoding.UTF8.GetBytes(jsonValue);
 
                 byte[] encryptedBytes = ProtectedData.Protect(valueBytes, null, DataProtectionScope.CurrentUser);
 
